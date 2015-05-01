@@ -16,6 +16,9 @@
 ### Show host IPs
 `ip addr`
 
+### Look at NAT rules
+    sudo iptables -t nat -L -n
+
 ## Install Docker and inspect network
 
 ### Install Docker
@@ -23,6 +26,9 @@
 
 ### Show host IPs
 `ip addr`
+
+### Look at NAT rules
+    sudo iptables -t nat -L -n
 
 ## Start a container and inspect network
 
@@ -42,7 +48,7 @@
 
 ###Start container
 
-    CON2=$(sudo docker run -d adejonge/helloworld)
+    CON2=$(sudo docker run -d -p 8080 adejonge/helloworld)
 
 ###Get IP
 
@@ -57,3 +63,6 @@
 ###Show IPs
 
     ip addr
+
+### Look at NAT rules
+    sudo iptables -t nat -L -n
