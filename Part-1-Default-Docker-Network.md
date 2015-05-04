@@ -50,13 +50,9 @@
 
     CON2=$(sudo docker run -d -p 8080 adejonge/helloworld)
 
-###Get IP
+###Connect to the container
 
-    CON2IP=$(sudo docker inspect --format='{{.NetworkSettings.IPAddress}}' $CON2)
-
-###Show IP and use it
-
-    echo $CON2IP && curl $CON2IP:8080
+    curl localhost:8080
 
 ##Take another look at the host network
 
