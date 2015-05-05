@@ -34,18 +34,21 @@
 ### On first instance
 
     sudo ovs-vsctl add-br ovsbr0
-    sudo ovs-vsctl add-port ovsbr0 gre1 -- set interface gre1 type=gre options:remote_ip=private_IP_instance2
+    sudo ovs-vsctl add-port ovsbr0 gre1 -- set interface \
+    gre1 type=gre options:remote_ip=private_IP_instance2
 
 ### On second instance
 
     sudo ovs-vsctl add-br ovsbr0
-    sudo ovs-vsctl add-port ovsbr0 gre2 -- set interface gre2 type=gre options:remote_ip=private_IP_instance1
+    sudo ovs-vsctl add-port ovsbr0 gre2 -- set interface \
+    gre2 type=gre options:remote_ip=private_IP_instance1
 
 ## Test connectivity between VMs
 
 ### On second instance
 
-    sudo pipework ovsbr0 $(sudo docker run --net=none -d adejonge/helloworld) 192.168.2.2/24
+    sudo pipework ovsbr0 $(sudo docker run --net=none \
+    -d adejonge/helloworld) 192.168.2.2/24
 
 ### On first instance
 

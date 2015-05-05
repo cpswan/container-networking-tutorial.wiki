@@ -6,15 +6,18 @@
 
 ### Start the database
 
-    sudo docker run -d -p 3306:3306 --name todomvc_db -v /data/mysql:/var/lib/mysql cpswan/todomvc.mysql
+    sudo docker run -d -p 3306:3306 --name todomvc_db \
+    -v /data/mysql:/var/lib/mysql cpswan/todomvc.mysql
 
 ### Start the app server
 
-    sudo docker run -d -p 4567:4567 --name todomvc_app --link todomvc_db:db cpswan/todomvc.sinatra
+    sudo docker run -d -p 4567:4567 --name todomvc_app \
+    --link todomvc_db:db cpswan/todomvc.sinatra
 
 ### Start the web server
 
-    sudo docker run -d -p 443:443 --name todomvc_ssl --link todomvc_app:app cpswan/todomvc.ssl
+    sudo docker run -d -p 443:443 --name todomvc_ssl \
+    --link todomvc_app:app cpswan/todomvc.ssl
 
 ## Look at how the links work
 

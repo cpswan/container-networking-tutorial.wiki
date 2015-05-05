@@ -2,11 +2,13 @@
 
 ### Run container with HAProxy and Nginx:
 
-    NAS=$(sudo docker run -d -p 80:80 -p 443:443 -p 4433:4433 cpswan/net-app-svcs)
+    NAS=$(sudo docker run -d -p 80:80 -p 443:443 \
+    -p 4433:4433 cpswan/net-app-svcs)
 
 ### Add another HelloWorld for it to load balance over
 
-    sudo pipework ovsbr0 $(sudo docker run --net=none -d adejonge/helloworld) 192.168.2.3/24
+    sudo pipework ovsbr0 $(sudo docker run --net=none \
+    -d adejonge/helloworld) 192.168.2.3/24
 
 ### Add the NAS container to the OVS bridge
 
