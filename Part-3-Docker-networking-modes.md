@@ -8,6 +8,8 @@
 
     curl localhost:8080
 
+No need to do port mapping, as the container is already attached to the host network.
+
 ## --net=container
 
 ### Start containers
@@ -25,6 +27,8 @@
 ### Clear up
 
     sudo service docker restart
+
+Docker Compose was still running in the background, and will die noisily as the Docker daemon is pulled away from it.
 
 ### Start container
 
