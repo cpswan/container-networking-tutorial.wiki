@@ -18,11 +18,11 @@
 
 1) Return to [console.aws.amazon.com](http://console.aws.amazon.com)
 
-2) Click on Security Groups, launch-wizard-1, inbound, Edit
+2) Click on `Security Groups`, `launch-wizard-1`, `inbound`, `Edit`
 
 3) Add HTTP, HTTPS and Custom TCP Rule for 4433
 
-4) Save
+4) `Save`
 
 ## Load balancer in action
 
