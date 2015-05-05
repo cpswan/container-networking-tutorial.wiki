@@ -6,7 +6,7 @@
 4. Click on `Launch Instance`
 5. Choose `Ubuntu Server 14.04 LTS (HVM)`
 6. t2.micro is fine, click `Review and Launch`
-7. `Launch` the instance choosing the key created earlier then navigate to the instances view to see the public and private IPs
+7. `Launch` the instance choosing the key created earlier then `view instances` to see the public and private IPs
 
 ## Connect on SSH
 
