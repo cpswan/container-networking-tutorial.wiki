@@ -25,7 +25,7 @@ The app server container links back to the database container.
 
 The web server container links back to the app server container.
 
-The ToDo list app will now be working at https://public_ip, though the HTTPS protocol will need to be added to the AWS security group to allow access.
+The ToDo list app will now be working at [https://public_ip](https://public_ip), though the HTTPS protocol will need to be added to the AWS security group to allow access.
 
 ## Look at how the links work
 
@@ -108,7 +108,7 @@ This needs to be done as the hand launched 3 tier app will be using ports 443, 3
 
     sudo docker-compose up &
 
-The same database state as before will be visible when browsing to the app on https://public_ip
+The same database state as before will be visible when browsing to the app on [https://public_ip](https://public_ip)
 
 ### List Docker processes
 
