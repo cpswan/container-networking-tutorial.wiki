@@ -27,6 +27,8 @@
 ### Show host IPs
     ip addr
 
+The docker0 bridge should now be visible with its default IP of 172.17.42.1/16
+
 ### Look at NAT rules
     sudo iptables -t nat -L -n
 
