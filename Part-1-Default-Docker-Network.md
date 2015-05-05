@@ -22,10 +22,10 @@
 ## Install Docker and inspect network
 
 ### Install Docker
-```wget -qO- https://get.docker.com/ | sh```
+    wget -qO- https://get.docker.com/ | sh
 
 ### Show host IPs
-`ip addr`
+    ip addr
 
 ### Look at NAT rules
     sudo iptables -t nat -L -n
