@@ -2,7 +2,7 @@
 
 ### Start a container
 
-    sudo docker run -d --net=host adejonge/helloworld
+    sudo docker run -d --net=host cpswan/hello_onug
 
 ### Use it
 
@@ -13,7 +13,7 @@
 ### Start containers
 
     CON1=$(sudo docker run -d cpswan/todomvc.mysql)
-    sudo docker run --net=container:$CON1 -d adejonge/helloworld
+    sudo docker run --net=container:$CON1 -d cpswan/hello_onug
 
 ### Get IP, show IP and use it
 
@@ -28,7 +28,7 @@
 
 ### Start container
 
-    CON2=$(sudo docker run --net=none -d adejonge/helloworld)
+    CON2=$(sudo docker run --net=none -d cpswan/hello_onug)
 
 ### No IP!
 

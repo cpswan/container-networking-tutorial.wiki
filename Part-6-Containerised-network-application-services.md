@@ -8,7 +8,7 @@
 ### Add another HelloWorld for it to load balance over
 
     sudo pipework ovsbr0 $(sudo docker run --net=none \
-     -d adejonge/helloworld) 192.168.2.3/24
+     -d cpswan/hello_onug) 192.168.2.3/24
 
 ### Add the NAS container to the OVS bridge
 

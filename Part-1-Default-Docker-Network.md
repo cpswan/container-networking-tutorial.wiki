@@ -34,7 +34,7 @@
 
 ###Start container
 
-    CON1=$(sudo docker run -d adejonge/helloworld)
+    CON1=$(sudo docker run -d cpswan/hello_onug)
 
 ###Get IP
 
@@ -48,7 +48,7 @@
 
 ###Start container
 
-    CON2=$(sudo docker run -d -p 8080 adejonge/helloworld)
+    CON2=$(sudo docker run -d -p 8080 cpswan/hello_onug)
 
 ###Connect to the container
 

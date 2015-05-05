@@ -48,7 +48,7 @@
 ### On second instance
 
     sudo pipework ovsbr0 $(sudo docker run --net=none \
-     -d adejonge/helloworld) 192.168.2.2/24
+     -d cpswan/hello_onug) 192.168.2.2/24
 
 ### On first instance
 
