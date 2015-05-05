@@ -40,9 +40,15 @@ A number of rules have been added during the Docker install, most notably MASQUE
 
     CON1=$(sudo docker run -d cpswan/hello_onug)
 
+Assigning a shell variable to the output of a sub shell command saves having to copy and paste container IDs into subsequent commands.
+
+The [cpswan/hello_onug](https://registry.hub.docker.com/u/cpswan/hello_onug/) image is a super minimal implementation of a web server using Go.
+
 ###Get IP
 
     CON1IP=$(sudo docker inspect --format='{{.NetworkSettings.IPAddress}}' $CON1)
+
+The `--format='{{.NetworkSettings.IPAddress}}` parameter extracts just the IP address, which will likely be 172.17.0.1 for the first container launched.
 
 ###Show IP and use it
 
@@ -52,7 +58,9 @@ A number of rules have been added during the Docker install, most notably MASQUE
 
 ###Start container
 
-    CON2=$(sudo docker run -d -p 8080 cpswan/hello_onug)
+    CON2=$(sudo docker run -d -p 8080:8080 cpswan/hello_onug)
+
+This time we're binding the container port 8080 to the host port 8080 so there's no need to figure out the container address to connect to.
 
 ###Connect to the container
 
@@ -64,5 +72,10 @@ A number of rules have been added during the Docker install, most notably MASQUE
 
     ip addr
 
+There will now be two veth interfaces, which are the host side of interface pairs that show up as eth0 in the containers.
+
 ### Look at NAT rules
+
     sudo iptables -t nat -L -n
+
+The port mapping will now show up as MASQUERADE and DNAT rules.
