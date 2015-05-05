@@ -12,12 +12,12 @@
 ### Start the app server
 
     sudo docker run -d -p 4567:4567 --name todomvc_app \
-    --link todomvc_db:db cpswan/todomvc.sinatra
+     --link todomvc_db:db cpswan/todomvc.sinatra
 
 ### Start the web server
 
     sudo docker run -d -p 443:443 --name todomvc_ssl \
-    --link todomvc_app:app cpswan/todomvc.ssl
+     --link todomvc_app:app cpswan/todomvc.ssl
 
 ## Look at how the links work
 
@@ -73,6 +73,8 @@ https://github.com/cpswan/dockerToDoMVC/blob/master/NginxSSL/start_nginx.sh
 
     wget http://is.gd/onugdc -O docker-compose.yml
     cat docker-compose.yml
+
+Full URL for [is.gd/onugdc](http://is.gd/onugdc) is https://raw.githubusercontent.com/cpswan/container-networking-tutorial/master/examples/docker-compose.yml
 
 ## Bring up the demo app again
 

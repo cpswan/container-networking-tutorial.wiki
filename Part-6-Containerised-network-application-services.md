@@ -3,12 +3,12 @@
 ### Run container with HAProxy and Nginx:
 
     NAS=$(sudo docker run -d -p 80:80 -p 443:443 \
-    -p 4433:4433 cpswan/net-app-svcs)
+     -p 4433:4433 cpswan/net-app-svcs)
 
 ### Add another HelloWorld for it to load balance over
 
     sudo pipework ovsbr0 $(sudo docker run --net=none \
-    -d adejonge/helloworld) 192.168.2.3/24
+     -d adejonge/helloworld) 192.168.2.3/24
 
 ### Add the NAS container to the OVS bridge
 
@@ -63,4 +63,4 @@ Browse to [https://public_dns_address:4433](https://public_dns_address:4433)
 
     more /etc/nginx/nginx.conf
 
-### Source code is at [http://is.gd/onugnas](http://is.gd/onugnas)
+Source code is at [is.gd/onugnas](http://is.gd/onugnas) full URL is https://github.com/cpswan/dockerfiles/tree/master/net-app-svcs

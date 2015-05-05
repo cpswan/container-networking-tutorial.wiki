@@ -2,11 +2,11 @@
 
 1) Return to [console.aws.amazon.com](http://console.aws.amazon.com)
 
-2) Right click on existing instance and Launch More Like This
+2) Right click on existing instance and `Launch More Like This`
 
-3) Launch
+3) `Launch`
 
-4) View Instances and get IP addresses
+4) `View Instances` and get IP addresses
 
 ## Install Docker and Pipework on 2nd instance
 
@@ -35,25 +35,28 @@
 
     sudo ovs-vsctl add-br ovsbr0
     sudo ovs-vsctl add-port ovsbr0 gre1 -- set interface \
-    gre1 type=gre options:remote_ip=private_IP_instance2
+     gre1 type=gre options:remote_ip=private_IP_instance2
 
 ### On second instance
 
     sudo ovs-vsctl add-br ovsbr0
     sudo ovs-vsctl add-port ovsbr0 gre2 -- set interface \
-    gre2 type=gre options:remote_ip=private_IP_instance1
+     gre2 type=gre options:remote_ip=private_IP_instance1
 
 ## Test connectivity between VMs
 
 ### On second instance
 
     sudo pipework ovsbr0 $(sudo docker run --net=none \
-    -d adejonge/helloworld) 192.168.2.2/24
+     -d adejonge/helloworld) 192.168.2.2/24
 
 ### On first instance
 
     CON1=$(sudo docker run --net=none -d cpswan/todomvc.mysql)
     sudo pipework ovsbr0 $CON1 192.168.2.1/24
     sudo docker exec -it $CON1 bash
+
+In the container
+
     curl 192.168.2.2:8080
     exit

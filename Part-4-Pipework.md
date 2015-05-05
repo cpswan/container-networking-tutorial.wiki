@@ -5,6 +5,8 @@
     sudo wget http://is.gd/onugpw -O /usr/bin/pipework
     sudo chmod +x /usr/bin/pipework
 
+Full URL for [is.gd/onugpw](http://is.gd/onugpw) is https://raw.githubusercontent.com/jpetazzo/pipework/master/pipework
+
 ## Connect together some containers
 
 ### Start another container
@@ -16,6 +18,7 @@
     sudo pipework br1 $CON1 192.168.1.1/24
 
 ### Add second container to a bridge
+NB This is the container that was started at the end of Part 3
 
     sudo pipework br1 $CON2 192.168.1.2/24
 
@@ -33,5 +36,3 @@
 
     curl 192.168.1.2:8080
     exit
-
-
