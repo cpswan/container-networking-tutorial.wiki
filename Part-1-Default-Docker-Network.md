@@ -11,10 +11,10 @@
 ## Connect on SSH
 
 ### Connect
-```ssh -i my_key.pem ubuntu@public.ip```
+    ssh -i my_key.pem ubuntu@public.ip
 
 ### Show host IPs
-`ip addr`
+    ip addr
 
 ### Look at NAT rules
     sudo iptables -t nat -L -n
