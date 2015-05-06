@@ -8,6 +8,8 @@
 
 4) `View Instances` and get IP addresses
 
+> Alternatively launch `ami-90190cf8` and skip over the install steps for the second instance
+
 ## Install Docker and Pipework on 2nd instance
 
 ### Connect:
@@ -29,6 +31,8 @@
 
     sudo apt-get install -y openvswitch-switch
 
+> This will still need to be done on instance 1 if instance 2 was launched from the bundled AMI
+
 ## Connect instances together via OVS
 
 ### On first instance
@@ -37,11 +41,15 @@
     sudo ovs-vsctl add-port ovsbr0 gre1 -- set interface \
      gre1 type=gre options:remote_ip=private_IP_instance2
 
+This creates one end of a GRE tunnel
+
 ### On second instance
 
     sudo ovs-vsctl add-br ovsbr0
     sudo ovs-vsctl add-port ovsbr0 gre2 -- set interface \
      gre2 type=gre options:remote_ip=private_IP_instance1
+
+Completes the GRE tunnel
 
 ## Test connectivity between VMs
 
