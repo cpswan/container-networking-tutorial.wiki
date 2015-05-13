@@ -32,7 +32,7 @@ The ToDo list app will now be working at [https://public_ip](https://public_ip),
 ### Get a shell in the app container
 
     sudo docker exec -it $(sudo docker ps | grep sinatra | cut -c1-12) bash
-
+The subshell `sudo docker ps | grep sinatra | cut -c1-12` is being used to extract the ID of the app server container. It's taking the list of running containers, filtering for `sinatra` in the base image name, then cutting out the first 12 characters (which holds the container ID).
 ### Take a look at the app using ENV variable
 
     head /opt/sinatra-ToDoMVC-docker/app.rb
