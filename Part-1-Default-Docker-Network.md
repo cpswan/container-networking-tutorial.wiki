@@ -16,14 +16,18 @@
 ### Show host IPs
     ip addr
 
+At this stage the VM will only have loopback and eth0 interfaces
+
 ### Look at NAT rules
     sudo iptables -t nat -L -n
+
+No NAT rules yet
 
 ## Install Docker and inspect network
 
 ### Install Docker
     wget -qO- https://get.docker.com/ | sh
-
+Beware of piping untrusted scripts from the Internet into your shell. It's fine for a disposable VM, but not appropriate for a production environment.
 ### Show host IPs
     ip addr
 
